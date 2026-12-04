@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-newimport type { ReactNode } from "react"
+import type { ReactNode } from "react"
 import * as THREE from "three"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 
@@ -261,6 +261,7 @@ type AppView =
 const STORAGE_KEY = "parabola-lab:v1"
 const XP_PER_LESSON = 30
 const XP_PER_AR_ACTIVITY = 20
+const XP_PER_QUIZ = 10
 const TOTAL_XP_TARGET = 1900
 const DEFAULT_XP = 680
 const DEFAULT_STREAK = 7
@@ -2016,6 +2017,12 @@ function App() {
                 navigate("Visualisasi 3D", { scroll: true })
               }}
               onOpenAR={() => openAR("guided")}
+              onQuizCorrect={() => {
+                addXp(XP_PER_QUIZ)
+                showNotice(
+                  `Jawaban benar! Kamu mendapatkan ${XP_PER_QUIZ} XP.`,
+                )
+              }}
             />
           )}
           <div
